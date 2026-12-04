@@ -3,6 +3,8 @@
 import { useChat } from "@ai-sdk/react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 /* ───── data ───── */
 
@@ -694,7 +696,15 @@ export default function Home() {
                         ? "bg-gradient-to-r from-pink-400 to-purple-400 text-white rounded-br-sm shadow-lg shadow-pink-400/20"
                         : "bg-white/80 border border-[#C4B5E0]/15 text-[#6B5E7B] rounded-bl-sm shadow-sm"
                     }`}>
-                      <div className="whitespace-pre-wrap">{getMessageText(m)}</div>
+                      <div className="whitespace-pre-wrap">
+                        {m.role === "assistant" ? (
+                          <div className="chat-md">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>{getMessageText(m)}</ReactMarkdown>
+                          </div>
+                        ) : (
+                          getMessageText(m)
+                        )}
+                      </div>
                     </div>
                   </motion.div>
                 ))}

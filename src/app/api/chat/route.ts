@@ -61,8 +61,8 @@ AI model studio: image/video/upscale with consistent characters, node-graph canv
 ### Village_Verse_AI_agents
 Autonomous LLM village: memory, relationships, emergent collaboration, multi-agent orchestration.
 
-## Open Source Touchpoint
-- Opened run-llama/llama_index#24698: fix(google-genai) — forward every system message to system_instruction. Present honestly as an opened PR contribution, not a merged claim.
+## Open Source Touchpoint (status: OPEN, not merged — never claim otherwise)
+- Opened run-llama/llama_index#24698 (Dec 2026, still open): fix(google-genai) — forward every system message to system_instruction. Say "opened/raised", never "merged" or "landed".
 
 ## Stack
 Python, LangGraph, LangChain, LlamaIndex, MCP, RAG, BM25, FAISS, ChromaDB, Qdrant, Unsloth/QLoRA, FastAPI, Streamlit, Next.js, TypeScript, SQL, PostgreSQL, Grafana, Alerta, Control-M, Netcool, Docker, AWS, GitHub Actions, Linux, Jira, Remedy, ITIL.
