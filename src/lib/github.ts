@@ -47,7 +47,9 @@ export async function getGithubSummary(): Promise<GithubSummary | null> {
     const repos = (await res.json()) as GhRepo[];
     if (!Array.isArray(repos)) return cache?.data ?? null;
 
-    const originals = repos.filter((r) => !r.fork && r.name !== PROFILE_REPO);
+    const originals = repos.filter(
+      (r) => !r.fork && r.name !== PROFILE_REPO && r.name.toLowerCase() !== "queryme",
+    );
     const forks = repos.filter((r) => r.fork);
     const projects: LiveRepo[] = originals
       .sort((a, b) => +new Date(b.pushed_at) - +new Date(a.pushed_at))
