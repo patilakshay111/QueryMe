@@ -103,12 +103,12 @@ const EXPERIENCE = [
     highlights: [
       { metric: "24/7", label: "On-call prod support" },
       { metric: "SLA", label: "Focused incident comms" },
-      { metric: "UAT", label: "Deploy support" },
+      { metric: "Prod", label: "Deploy support" },
     ],
     bullets: [
       "Production monitoring + log/batch triage across Unix estates — the observability muscle behind his RAG/agent pipelines (Grafana, Alerta, tracing)",
       "Control-M and Netcool remediation with 24/7 on-call discipline via Remedy",
-      "UAT/production deploy support, operational reports and stakeholder updates",
+      "Production deployment support, operational reports and stakeholder updates",
     ],
   },
   {
@@ -121,7 +121,7 @@ const EXPERIENCE = [
     icon: "⚙️",
     highlights: [
       { metric: "SQL", label: "Unix/Linux monitoring" },
-      { metric: "ITIL", label: "Service delivery" },
+      { metric: "AI", label: "Ops behind AI builds" },
       { metric: "100%", label: "Service continuity" },
     ],
     bullets: [
@@ -139,7 +139,7 @@ const EXPERIENCE = [
     bgTint: "bg-emerald-50",
     icon: "🛡️",
     highlights: [
-      { metric: "ITIL", label: "Aligned practices" },
+      { metric: "Dev", label: "Ops-to-build foundation" },
       { metric: "24/7", label: "Ops culture" },
       { metric: "6.5y", label: "Total journey starts" },
     ],
