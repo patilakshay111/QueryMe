@@ -27,14 +27,9 @@ Open http://localhost:3000
 - Push to `github.com/patilakshay111/QueryMe`
 - Import in Vercel → add `GOOGLE_GENERATIVE_AI_API_KEY` env → Deploy. No card needed for Gemini free tier or Vercel hobby.
 
-## TODO — personalize from LinkedIn
+## Resume applied
 
-LinkedIn blocks auto-scrape, so paste me:
-1. Current title/company/dates + 2-3 past roles with metrics
-2. Degree/college/dates
-3. Email you want on the contact button (currently links to GitHub/LinkedIn only)
-
-I'll replace the `EXPERIENCE` placeholder card and hero subline in `src/app/page.tsx`, and extend the `SYSTEM_PROMPT` in `src/app/api/chat/route.ts`.
+Experience, education, contact (`asp7276@gmail.com`), skills and AI prompt are grounded in Akshay's resume (6.5y: WNS → Cognizant → Amdocs → Independent; B.E. Pune 2018; IIT Guwahati AI/ML).
 
 ## Credits
 

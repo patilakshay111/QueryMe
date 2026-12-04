@@ -12,7 +12,7 @@ const SUGGESTED = [
   { q: "What trading systems has he built?", icon: "📈" },
   { q: "Why should we hire Akshay?", icon: "💡" },
   { q: "What's his tech stack?", icon: "⚡" },
-  { q: "Tell me about his LLM fine-tuning work", icon: "🏢" },
+  { q: "Tell me about his production support experience", icon: "🏢" },
 ];
 
 const PROJECTS = [
@@ -74,41 +74,79 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
-    role: "AI Engineer & Indie Builder",
-    company: "Independent",
-    location: "India",
-    period: "2025 – Present",
+    role: "Associate — Independent Software Developer",
+    company: "AI Applications & Automation",
+    location: "Pune, India",
+    period: "Apr 2024 – Jul 2026",
     gradient: "from-pink-400 to-purple-400",
     bgTint: "bg-pink-50",
     icon: "🚀",
     highlights: [
-      { metric: "9+", label: "Original AI builds shipped" },
-      { metric: "21", label: "Public repos on GitHub" },
-      { metric: "5+", label: "Domains: RAG, agents, trading" },
+      { metric: "6+", label: "Years enterprise IT" },
+      { metric: "17mo", label: "RetrieverOS hybrid RAG" },
+      { metric: "9mo", label: "ModelDeck AI studio" },
     ],
     bullets: [
-      "Hybrid RAG platforms with FastAPI, LangGraph, FAISS, BM25, reranking and citations",
-      "LLM fine-tuning with Unsloth QLoRA — Llama 3.2 3B local training and GGUF export",
-      "Trading systems: NSE heatmap, L2 liquidity agent, C++ Binance futures arbitrage engine",
+      "Hands-on AI automation with Python and LangGraph — RAG workflows and agentic systems",
+      "Agentic AI + RAG initiatives with Alerta, Grafana, Jira for monitoring and delivery",
+      "Private trading repos: paper-trading agents, futures arbitrage, L2 liquidity, MT5 automation",
     ],
   },
   {
-    role: "Experience Details",
-    company: "LinkedIn",
-    location: "linkedin.com/in/patilakshay111",
-    period: "TODO",
+    role: "Technical and Business Operations Analyst",
+    company: "Amdocs",
+    location: "India",
+    period: "Nov 2022 – Feb 2024",
     gradient: "from-sky-300 to-teal-400",
     bgTint: "bg-sky-50",
     icon: "🤖",
     highlights: [
-      { metric: "TODO", label: "Add role history" },
-      { metric: "TODO", label: "Add metrics" },
-      { metric: "TODO", label: "Add dates" },
+      { metric: "24/7", label: "On-call prod support" },
+      { metric: "SLA", label: "Focused incident comms" },
+      { metric: "UAT", label: "Deploy support" },
     ],
     bullets: [
-      "TODO: paste your LinkedIn experience summary here — roles, companies, dates, metrics",
-      "See README TODO section for what to send me next",
-      "This card will be replaced with your real history",
+      "Monitored production apps, troubleshot issues across Unix, networking and dev teams",
+      "Control-M and Netcool remediation, logs and batch failure investigation",
+      "Incidents via Remedy, operational reports and stakeholder updates",
+    ],
+  },
+  {
+    role: "Senior Executive",
+    company: "Cognizant",
+    location: "India",
+    period: "Jun 2021 – Oct 2022",
+    gradient: "from-amber-300 to-rose-400",
+    bgTint: "bg-amber-50",
+    icon: "⚙️",
+    highlights: [
+      { metric: "SQL", label: "Unix/Linux monitoring" },
+      { metric: "ITIL", label: "Service delivery" },
+      { metric: "100%", label: "Service continuity" },
+    ],
+    bullets: [
+      "Application and production support for client-facing IT environments",
+      "Incident management and environment monitoring with SQL and Unix/Linux",
+      "Coordinated with internal teams and clients to resolve application issues",
+    ],
+  },
+  {
+    role: "Executive",
+    company: "WNS Global Services",
+    location: "India",
+    period: "Nov 2019 – May 2021",
+    gradient: "from-emerald-300 to-teal-400",
+    bgTint: "bg-emerald-50",
+    icon: "🛡️",
+    highlights: [
+      { metric: "ITIL", label: "Aligned practices" },
+      { metric: "24/7", label: "Ops culture" },
+      { metric: "6.5y", label: "Total journey starts" },
+    ],
+    bullets: [
+      "IT operations and production-support in a service-delivery environment",
+      "Monitoring, troubleshooting, incident handling and stakeholder communication",
+      "Foundation for the production-support discipline behind his AI builds",
     ],
   },
 ];
@@ -119,14 +157,14 @@ const SKILLS = [
   { cat: "LLM Finetune & Eval", items: ["Unsloth", "LoRA", "QLoRA", "Ragas", "DeepEval", "Langfuse"], color: "#A8E6CF" },
   { cat: "Backend", items: ["Python", "FastAPI", "Pydantic", "AsyncIO", "REST APIs", "Streamlit"], color: "#F9A8C9" },
   { cat: "Data & Trading", items: ["FAISS", "ChromaDB", "Qdrant", "Upstox WS", "LOB Data", "Paper Trading"], color: "#FFCBA4" },
-  { cat: "Cloud & DevOps", items: ["Docker", "AWS", "GitHub Actions", "Linux", "Git", "Vercel"], color: "#E8A0BF" },
+  { cat: "Cloud & DevOps", items: ["Docker", "AWS", "GitHub Actions", "Grafana", "Control-M", "Linux"], color: "#E8A0BF" },
 ];
 
 const MARQUEE_SKILLS = [
   "Python", "TypeScript", "SQL", "LangGraph", "LangChain", "LlamaIndex",
   "MCP", "RAG", "FAISS", "FastAPI", "Streamlit", "Next.js", "React",
   "Docker", "AWS", "Unsloth", "QLoRA", "Multi-Agent", "Guardrails", "LLM Eval",
-  "Voice AI", "C++", "Trading", "OpenTelemetry",
+  "SQL", "PostgreSQL", "Grafana", "Control-M", "C++", "Trading",
 ];
 
 const OSS = [
@@ -282,7 +320,7 @@ export default function Home() {
               transition={{ delay: 0.5 }}
               className="text-sm text-[#A89BB5] mb-10"
             >
-              AI Engineer · RAG + Agents + Finetuning · 9 original builds · Trading systems
+              6+ years · AI Automation + Production Support · RAG & LangGraph · Pune, India
             </motion.p>
 
             <motion.div
@@ -338,10 +376,10 @@ export default function Home() {
               variants={stagger}
             >
               {[
-                { v: 9, s: "+", l: "AI Builds", bg: "bg-pink-50", color: "text-pink-500" },
-                { v: 21, s: "", l: "Public Repos", bg: "bg-purple-50", color: "text-purple-500" },
-                { v: 5, s: "+", l: "Domains", bg: "bg-sky-50", color: "text-sky-500" },
-                { v: 100, s: "%", l: "Builder", bg: "bg-emerald-50", color: "text-emerald-500" },
+                { v: 6, s: "+", l: "Years Exp", bg: "bg-pink-50", color: "text-pink-500" },
+                { v: 9, s: "+", l: "AI Builds", bg: "bg-purple-50", color: "text-purple-500" },
+                { v: 21, s: "", l: "Public Repos", bg: "bg-sky-50", color: "text-sky-500" },
+                { v: 4, s: "", l: "Companies", bg: "bg-emerald-50", color: "text-emerald-500" },
               ].map((s) => (
                 <motion.div
                   key={s.l}
@@ -417,10 +455,10 @@ export default function Home() {
             >
               <span className="text-3xl">🎓</span>
               <div className="flex-1">
-                <h3 className="font-bold text-[#2D2235]">Education & background — TODO from LinkedIn</h3>
-                <p className="text-sm grad-text-warm font-semibold">Add your degree / college / dates here</p>
+                <h3 className="font-bold text-[#2D2235]">B.E. Civil — Pune University (2018)</h3>
+                <p className="text-sm grad-text-warm font-semibold">IIT Guwahati Certification in AI & Machine Learning</p>
               </div>
-              <span className="text-xs text-[#A89BB5] bg-[#F5EFF8] px-3 py-1 rounded-full whitespace-nowrap font-medium">TODO</span>
+              <span className="text-xs text-[#A89BB5] bg-[#F5EFF8] px-3 py-1 rounded-full whitespace-nowrap font-medium">Pune, India</span>
             </motion.div>
           </div>
         </section>
@@ -655,8 +693,11 @@ export default function Home() {
                 I build agents, RAG systems and trading automation — ask QueryMe anything about how they work.
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
-                <a href="https://github.com/patilakshay111" target="_blank" rel="noopener" className="px-7 py-3.5 rounded-2xl bg-white text-pink-500 font-bold text-sm hover:bg-white/90 transition shadow-xl hover:-translate-y-0.5">
-                  GitHub →
+                <a href="mailto:asp7276@gmail.com" className="px-7 py-3.5 rounded-2xl bg-white text-pink-500 font-bold text-sm hover:bg-white/90 transition shadow-xl hover:-translate-y-0.5">
+                  Get in touch →
+                </a>
+                <a href="https://github.com/patilakshay111" target="_blank" rel="noopener" className="px-7 py-3.5 rounded-2xl bg-white/15 text-white font-bold text-sm hover:bg-white/25 transition border border-white/25 hover:-translate-y-0.5">
+                  GitHub
                 </a>
                 <a href="https://www.linkedin.com/in/patilakshay111" target="_blank" rel="noopener" className="px-7 py-3.5 rounded-2xl bg-white/15 text-white font-bold text-sm hover:bg-white/25 transition border border-white/25 hover:-translate-y-0.5">
                   LinkedIn
