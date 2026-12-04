@@ -222,6 +222,50 @@ const scaleIn = {
 export default function Home() {
   const { messages, sendMessage, status } = useChat();
   const [input, setInput] = useState("");
+  // Live GitHub data — auto-fetched from /api/github/summary (24h cached).
+  // Falls back to curated PROJECTS/OSS below if GitHub is unreachable.
+  const [live, setLive] = useState<null | {
+    projects: { name: string; desc: string; tags: string[]; code: string; gradient: string; glow: string; span: string }[];
+    original: number; total: number; forks: number;
+  }>(null);
+
+  useEffect(() => {
+    fetch("/api/github/summary")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !Array.isArray(d.projects)) return;
+        const grads = [
+          { gradient: "from-pink-400 to-purple-400", glow: "rgba(249,168,201,0.12)" },
+          { gradient: "from-emerald-300 to-teal-400", glow: "rgba(168,230,207,0.15)" },
+          { gradient: "from-amber-300 to-orange-400", glow: "rgba(255,203,164,0.15)" },
+          { gradient: "from-rose-300 to-pink-400", glow: "rgba(232,160,191,0.15)" },
+          { gradient: "from-orange-300 to-rose-400", glow: "rgba(255,203,164,0.12)" },
+          { gradient: "from-sky-300 to-indigo-400", glow: "rgba(168,216,234,0.15)" },
+        ];
+        setLive({
+          projects: d.projects.slice(0, 6).map((p: { name: string; desc: string; lang: string | null; url: string; stars: number }, i: number) => ({
+            name: p.name,
+            desc: p.desc,
+            tags: [p.lang, p.stars > 0 ? `${p.stars} ★` : "GitHub"].filter(Boolean) as string[],
+            code: p.url,
+            gradient: grads[i % grads.length].gradient,
+            glow: grads[i % grads.length].glow,
+            span: i === 0 ? "md:col-span-2" : "",
+          })),
+          original: d.original, total: d.total, forks: d.forks,
+        });
+      })
+      .catch(() => {});
+  }, []);
+
+  const projects = live?.projects ?? PROJECTS;
+  const oss = live
+    ? [
+        { repo: "patilakshay111/original-builds", count: live.original, color: "#C4B5E0" },
+        { repo: "patilakshay111/infra-study", count: live.forks, color: "#A8D8EA" },
+        { repo: "patilakshay111/total-repos", count: live.total, color: "#A8E6CF" },
+      ]
+    : OSS;
   const endRef = useRef<HTMLDivElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -377,8 +421,8 @@ export default function Home() {
             >
               {[
                 { v: 6, s: "+", l: "Years Exp", bg: "bg-pink-50", color: "text-pink-500" },
-                { v: 9, s: "+", l: "AI Builds", bg: "bg-purple-50", color: "text-purple-500" },
-                { v: 21, s: "", l: "Public Repos", bg: "bg-sky-50", color: "text-sky-500" },
+                { v: live?.original ?? 9, s: "+", l: "AI Builds", bg: "bg-purple-50", color: "text-purple-500" },
+                { v: live?.total ?? 21, s: "", l: "Public Repos", bg: "bg-sky-50", color: "text-sky-500" },
                 { v: 4, s: "", l: "Companies", bg: "bg-emerald-50", color: "text-emerald-500" },
               ].map((s) => (
                 <motion.div
@@ -480,7 +524,7 @@ export default function Home() {
               viewport={{ once: true, margin: "-80px" }}
               variants={stagger}
             >
-              {PROJECTS.map((p) => (
+              {projects.map((p) => (
                 <motion.div
                   key={p.name}
                   variants={fadeUp}
@@ -556,11 +600,11 @@ export default function Home() {
               <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-black text-[#2D2235]">
                 Code in <span className="grad-text-warm">Public</span>
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-[#A89BB5] mt-3">9 original builds + 11 infra repos studied, 21 public total</motion.p>
+              <motion.p variants={fadeUp} className="text-[#A89BB5] mt-3">{live ? `${live.original} original builds + ${live.forks} infra repos studied, ${live.total} public total · auto-synced daily` : "Auto-synced daily from GitHub"}</motion.p>
             </motion.div>
 
             <motion.div className="grid md:grid-cols-3 gap-4" initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
-              {OSS.map((o) => (
+              {oss.map((o) => (
                 <motion.a
                   key={o.repo}
                   variants={scaleIn}

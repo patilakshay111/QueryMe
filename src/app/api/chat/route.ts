@@ -1,5 +1,6 @@
 import { google } from "@ai-sdk/google";
 import { streamText, convertToModelMessages } from "ai";
+import { getGithubSummary } from "@/lib/github";
 
 export const maxDuration = 30;
 
@@ -74,9 +75,24 @@ Python, LangGraph, LangChain, LlamaIndex, MCP, RAG, BM25, FAISS, ChromaDB, Qdran
 export async function POST(req: Request) {
   const { messages } = await req.json();
 
+  // Live GitHub snapshot (24h cached, free) so answers mention new repos
+  // without manual prompt edits. Falls back to the static prompt above.
+  let system = SYSTEM_PROMPT;
+  try {
+    const live = await getGithubSummary();
+    if (live) {
+      const list = live.projects
+        .map((p) => `- ${p.name} (${p.lang ?? "code"}${p.stars ? `, ${p.stars} ★` : ""}): ${p.desc} — ${p.url}`)
+        .join("\n");
+      system += `\n\n## Live GitHub snapshot (auto-synced ${live.updatedAt.slice(0, 10)}, ${live.original} original / ${live.total} public repos)\n${list}\nPrefer these live names/links when asked about projects.`;
+    }
+  } catch {
+    // static prompt stands on its own
+  }
+
   const result = streamText({
     model: google("gemini-3-flash-preview"),
-    system: SYSTEM_PROMPT,
+    system,
     messages: await convertToModelMessages(messages),
   });
 
