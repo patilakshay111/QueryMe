@@ -220,7 +220,7 @@ const scaleIn = {
 /* ───── page ───── */
 
 export default function Home() {
-  const { messages, sendMessage, status } = useChat();
+  const { messages, sendMessage, status, error } = useChat();
   const [input, setInput] = useState("");
   // Live GitHub data — auto-fetched from /api/github/summary (24h cached).
   // Falls back to curated PROJECTS/OSS below if GitHub is unreachable.
@@ -700,6 +700,17 @@ export default function Home() {
                       <span className="typing-dot w-2 h-2 bg-pink-400 rounded-full" />
                       <span className="typing-dot w-2 h-2 bg-purple-400 rounded-full" />
                       <span className="typing-dot w-2 h-2 bg-sky-400 rounded-full" />
+                    </div>
+                  </div>
+                )}
+                {error && (
+                  <div className="flex justify-start">
+                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-3 text-sm leading-relaxed bg-amber-50 border border-amber-200/60 text-[#6B5E7B] shadow-sm">
+                      <span className="font-semibold">Chat is offline. </span>
+                      Add your free Gemini key to <span className="font-mono">.env.local</span> as{" "}
+                      <span className="font-mono">GOOGLE_GENERATIVE_AI_API_KEY</span> (get one at{" "}
+                      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" className="underline">aistudio.google.com/apikey</a>
+                      ), then restart the dev server.
                     </div>
                   </div>
                 )}

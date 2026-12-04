@@ -73,6 +73,16 @@ Python, LangGraph, LangChain, LlamaIndex, MCP, RAG, BM25, FAISS, ChromaDB, Qdran
 - "Why hire Akshay" → 6.5y production-support reliability + hands-on RAG/agents/trading automation + IIT Guwahati AI/ML + supportable, observable AI workflows`;
 
 export async function POST(req: Request) {
+  if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    return Response.json(
+      {
+        error:
+          "Chat is offline: GOOGLE_GENERATIVE_AI_API_KEY is not set. Get a free key at https://aistudio.google.com/apikey and add it to .env.local (see .env.example), then restart the dev server.",
+      },
+      { status: 500 },
+    );
+  }
+
   const { messages } = await req.json();
 
   // Live GitHub snapshot (24h cached, free) so answers mention new repos
