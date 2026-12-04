@@ -18,7 +18,7 @@ const SUGGESTED = [
 const PROJECTS = [
   {
     name: "RetrieverOS Hybrid RAG",
-    desc: "Multi-workspace AI knowledge platform for secure document search and chat",
+    desc: "Enterprise-grade multi-workspace AI knowledge platform for secure document search and chat — architected to scale to tens of thousands of concurrent users",
     tags: ["Python", "Hybrid RAG", "Secure Search"],
     code: "https://github.com/patilakshay111/RetrieverOS-hybrid-RAG",
     gradient: "from-pink-400 to-purple-400",
@@ -106,9 +106,9 @@ const EXPERIENCE = [
       { metric: "UAT", label: "Deploy support" },
     ],
     bullets: [
-      "Monitored production apps, troubleshot issues across Unix, networking and dev teams",
-      "Control-M and Netcool remediation, logs and batch failure investigation",
-      "Incidents via Remedy, operational reports and stakeholder updates",
+      "Production monitoring + log/batch triage across Unix estates — the observability muscle behind his RAG/agent pipelines (Grafana, Alerta, tracing)",
+      "Control-M and Netcool remediation with 24/7 on-call discipline via Remedy",
+      "UAT/production deploy support, operational reports and stakeholder updates",
     ],
   },
   {
@@ -125,8 +125,8 @@ const EXPERIENCE = [
       { metric: "100%", label: "Service continuity" },
     ],
     bullets: [
+      "SQL + Unix/Linux monitoring and incident management — data-layer fluency reused in PostgreSQL/vector-DB-backed RAG work",
       "Application and production support for client-facing IT environments",
-      "Incident management and environment monitoring with SQL and Unix/Linux",
       "Coordinated with internal teams and clients to resolve application issues",
     ],
   },
@@ -242,10 +242,18 @@ export default function Home() {
           { gradient: "from-orange-300 to-rose-400", glow: "rgba(255,203,164,0.12)" },
           { gradient: "from-sky-300 to-indigo-400", glow: "rgba(168,216,234,0.15)" },
         ];
+        const PINNED = ["retrieveros-hybrid-rag", "project-self-healing-docs-with-pr"];
+        const ordered = [...d.projects].sort((a: { name: string }, b: { name: string }) => {
+          const ai = PINNED.indexOf(a.name.toLowerCase());
+          const bi = PINNED.indexOf(b.name.toLowerCase());
+          return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        });
         setLive({
-          projects: d.projects.slice(0, 6).map((p: { name: string; desc: string; lang: string | null; url: string; stars: number }, i: number) => ({
+          projects: ordered.slice(0, 6).map((p: { name: string; desc: string; lang: string | null; url: string; stars: number }, i: number) => ({
             name: p.name,
-            desc: p.desc,
+            desc: p.name.toLowerCase() === "retrieveros-hybrid-rag"
+              ? "Enterprise-grade multi-workspace AI knowledge platform for secure document search and chat — architected to scale to tens of thousands of concurrent users"
+              : p.desc,
             tags: [p.lang, p.stars > 0 ? `${p.stars} ★` : "GitHub"].filter(Boolean) as string[],
             code: p.url,
             gradient: grads[i % grads.length].gradient,

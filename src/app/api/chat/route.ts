@@ -37,8 +37,8 @@ const SYSTEM_PROMPT = `You are QueryMe, the AI assistant on Akshay Patil's inter
 
 ## Original Projects (github.com/patilakshay111)
 
-### RetrieverOS-hybrid-RAG (17 months, open source)
-Multi-workspace AI knowledge platform for secure document search and chat. Python 3.11+ FastAPI backend + React/TypeScript dashboard, multiple retrieval backends, citation-aware answers.
+### RetrieverOS-hybrid-RAG (17 months, open source — his flagship)
+Enterprise-grade multi-workspace AI knowledge platform for secure document search and chat — architected to scale to tens of thousands of concurrent users. Python 3.11+ FastAPI backend + React/TypeScript dashboard, multiple retrieval backends, citation-aware answers.
 
 ### hybrid-rag-studio
 Production-minded hybrid RAG: FastAPI, LangGraph, FAISS, BM25, reranking, citations, Streamlit UI.
