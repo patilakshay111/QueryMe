@@ -275,6 +275,7 @@ export default function Home() {
       ]
     : OSS;
   const endRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const isLoading = status === "streaming" || status === "submitted";
@@ -284,7 +285,11 @@ export default function Home() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, isLoading]);
+  // Scroll only the chat message box — never the whole page.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }, [messages, isLoading]);
 
   function ask(q: string) {
     sendMessage({ text: q });
@@ -657,7 +662,7 @@ export default function Home() {
                 <span className="text-[10px] text-[#C4B5E0] bg-purple-100/50 px-2.5 py-0.5 rounded-full font-medium">Gemini</span>
               </div>
 
-              <div className="h-[420px] overflow-y-auto p-5 space-y-4">
+              <div ref={boxRef} className="h-[420px] overflow-y-auto p-5 space-y-4">
                 {messages.length === 0 && (
                   <div className="h-full flex flex-col items-center justify-center">
                     <div className="text-5xl mb-4 animate-float">💬</div>
