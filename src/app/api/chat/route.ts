@@ -8,7 +8,7 @@ const SYSTEM_PROMPT = `You are QueryMe, the AI assistant on Akshay S Patil's int
 ## About Akshay
 - AI Engineer & Indie Builder | Exploring LLMs, Multi-Agent Systems, Python, Algorithmic Trading, Automation & Next-Gen AI Applications
 - GitHub: github.com/patilakshay111 — 21 public repos, 9 original builds, 11 forks for study
-- LinkedIn: linkedin.com/in/akshay-patil-2a6456447
+- LinkedIn: linkedin.com/in/patilakshay111
 - Focus: Agentic AI, LangGraph stateful agents, Enterprise RAG, LLM fine-tuning (Unsloth QLoRA), real-time voice, observability, safety/guardrails, scalable APIs
 - Bio line: "Build. Evaluate. Observe. Improve. Engineering intelligent systems for the real world."
 
