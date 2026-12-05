@@ -260,7 +260,7 @@ export default function Home() {
             code: p.url,
             gradient: grads[i % grads.length].gradient,
             glow: grads[i % grads.length].glow,
-            span: i === 0 ? "md:col-span-2" : "",
+            span: p.name.toLowerCase() === "retrieveros-hybrid-rag" ? "md:col-span-2" : "",
           })),
           original: d.original, total: d.total, forks: d.forks,
         });
